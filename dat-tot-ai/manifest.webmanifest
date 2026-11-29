@@ -1,0 +1,10 @@
+{
+  "name": "Đất Tốt – Thẩm tra BĐS",
+  "short_name": "Đất Tốt",
+  "start_url": "app.html#tong-quan",
+  "display": "standalone",
+  "background_color": "#f3f6f4",
+  "theme_color": "#0d4a3e",
+  "lang": "vi",
+  "icons": [{ "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

@@ -1,0 +1,32 @@
+name: Đất Tốt – kiểm thử
+
+on:
+  push:
+    paths: ['dat-tot-ai/**', '.github/workflows/dat-tot-ai.yml']
+  pull_request:
+    paths: ['dat-tot-ai/**', '.github/workflows/dat-tot-ai.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: dat-tot-ai
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Kiểm tra cú pháp
+        run: npm run check
+      - name: Test lõi tính giá, rủi ro, dữ liệu, từ ngữ
+        run: npm test
+      - name: Cài trình duyệt cho kiểm thử đầu-cuối
+        run: |
+          npm install --no-save playwright@1.63.0
+          npx playwright install --with-deps chromium
+      - name: Kiểm thử đầu-cuối (điện thoại + máy tính)
+        run: npm run test:e2e
