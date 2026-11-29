@@ -86,6 +86,14 @@ const toNum = (v) => {
   return parseFloat(normalized);
 };
 
+// Excel tiếng Việt hay đổi ngày thành dd/mm/yyyy hoặc d-m-yyyy: đưa về yyyy-mm-dd.
+export function normalizeDate(v) {
+  const s = String(v).trim();
+  const m = s.match(/^(\d{1,2})[/.-](\d{1,2})[/.-](\d{4})$/);
+  if (m) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  return s.slice(0, 10);
+}
+
 export function validateComp(raw) {
   const errors = [];
   const c = {
@@ -100,7 +108,7 @@ export function validateComp(raw) {
     shape: SHAPES[String(raw.shape || '').toUpperCase()] ? String(raw.shape).toUpperCase() : 'VU',
     unitPrice: toNum(raw.unitPrice),
     priceType: PRICE_TYPES[raw.priceType] ? raw.priceType : 'chao',
-    date: raw.date ? String(raw.date).slice(0, 10) : new Date().toISOString().slice(0, 10),
+    date: raw.date ? normalizeDate(raw.date) : new Date().toISOString().slice(0, 10),
     source: (raw.source || '').trim(),
     note: (raw.note || '').trim(),
   };
