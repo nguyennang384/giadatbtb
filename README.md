@@ -113,3 +113,7 @@ LC_ALL=C.UTF-8 grep -inEf .claude/skills/tinh-gia-bds/tu-cam.txt index.html READ
 ```
 
 Kết quả phải rỗng.
+
+## Đất Tốt (thư mục `dat-tot-ai/`)
+
+Công cụ thẩm tra bất động sản trước khi xuống tiền cho chuyên viên: tham chiếu giá, 15 điểm rủi ro, phiếu gửi khách, quản lý hồ sơ và kho dữ liệu giá. Xem [dat-tot-ai/README.md](dat-tot-ai/README.md).
