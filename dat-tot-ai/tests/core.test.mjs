@@ -183,3 +183,15 @@ test('định dạng tiền Việt', () => {
   assert.equal(money(0.3), '300.000 đ');
   assert.equal(unit(41.17), '41,2 tr/m²');
 });
+
+test('file mẫu nhập giao dịch đọc được, ngày dd/mm/yyyy đổi đúng', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const text = await readFile(new URL('../templates/mau-nhap-giao-dich.csv', import.meta.url), 'utf8');
+  const { comps, errors } = compsFromCSV(text);
+  assert.equal(errors.length, 0);
+  assert.equal(comps.length, 2);
+  assert.equal(comps[0].date, '2026-10-15');
+  assert.equal(comps[0].lat, 18.6712);
+  assert.equal(comps[1].unitPrice, 65);
+  assert.equal(validateComp({ lat: 18.7, lng: 105.7, roadType: 2, area: 90, unitPrice: 30, date: '3-1-2026' }).comp.date, '2026-01-03');
+});
